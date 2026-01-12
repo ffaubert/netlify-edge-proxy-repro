@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Netlify Edge Proxy Test</title>
+</head>
+<body>
+  <h1>Deno.createHttpClient Test</h1>
+  <p>Click the button to test if Deno.createHttpClient works:</p>
+  <button onclick="testProxy()">Test /test-proxy</button>
+  <pre id="result"></pre>
+  <script>
+    async function testProxy() {
+      const result = document.getElementById('result');
+      result.textContent = 'Loading...';
+      try {
+        const res = await fetch('/test-proxy');
+        const data = await res.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        result.textContent = 'Error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
